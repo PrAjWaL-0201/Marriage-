@@ -178,21 +178,205 @@
     .map-frame{min-height:360px;border:0;width:100%;height:100%;background:#e7dece}
 
     /* rsvp */
-    .rsvp{background:linear-gradient(180deg,#eee5d8,#e6dac6)}
-    .rsvp-card{max-width:660px;margin:auto;padding:44px;background:var(--white);border:1px solid var(--line);position:relative;box-shadow:0 20px 50px -30px rgba(128,101,61,.5)}
-    .rsvp-card:before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
-    .form-grid{display:grid;gap:20px;position:relative}
-    label{font:400 11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
-    input,select,textarea{width:100%;margin-top:8px;padding:14px;border:1px solid #d9cbb6;background:#fffdf9;color:var(--ink);font:400 17px var(--serif);border-radius:2px;transition:border .25s,box-shadow .25s}
-    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,135,82,.15)}
-    textarea{min-height:96px;resize:vertical}
-    .form-grid .btn{width:100%;padding:17px}
-    .rsvp-note{font:300 12px var(--sans);line-height:1.7;color:var(--muted);margin:18px 0 0;position:relative}
 
-    .share{text-align:center;background:var(--white);padding-bottom:90px}
-    footer{text-align:center;padding:50px 20px 40px;background:#e7dccb;color:#77664e}
-    footer .names{font-family:var(--script);font-size:50px;color:var(--gold-dark);line-height:1.1}
-    footer p{margin:10px 0 0;font-style:italic}
+/* RSVP SECTION */
+.rsvp {
+  background: linear-gradient(180deg, #eee5d8, #e6dac6);
+}
+
+.rsvp-card {
+  max-width: 660px;
+  margin: auto;
+  padding: 44px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  position: relative;
+  box-shadow: 0 20px 50px -30px rgba(128,101,61,.5);
+}
+
+.rsvp-card:before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.form-grid {
+  display: grid;
+  gap: 20px;
+  position: relative;
+}
+
+.rsvp-card label {
+  font: 400 11px var(--sans);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rsvp-card input,
+.rsvp-card select,
+.rsvp-card textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid #d9cbb6;
+  background: #fffdf9;
+  color: var(--ink);
+  font: 400 17px var(--serif);
+  border-radius: 2px;
+  transition: border .25s, box-shadow .25s;
+  box-sizing: border-box;
+}
+
+.rsvp-card input:focus,
+.rsvp-card select:focus,
+.rsvp-card textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(168,135,82,.15);
+}
+
+.rsvp-card textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form-grid .btn {
+  width: 100%;
+  padding: 17px;
+}
+
+.rsvp-note {
+  font: 300 12px var(--sans);
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 18px 0 0;
+  position: relative;
+}
+
+/* RSVP ATTENDANCE OPTIONS */
+.rsvp-question {
+  font: 400 14px var(--sans);
+  color: var(--ink);
+  margin: 8px 0 12px;
+}
+
+.rsvp-options {
+  display: grid;
+  gap: 12px;
+}
+
+.rsvp-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: #fffdf9;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.rsvp-option:has(input:checked) {
+  border-color: var(--gold);
+  background: #f7f0e5;
+}
+
+.rsvp-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--gold);
+  flex-shrink: 0;
+}
+
+.rsvp-option-text {
+  display: grid;
+  gap: 5px;
+}
+
+.rsvp-option-title {
+  font: 500 16px var(--serif);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.rsvp-option-description {
+  font: 300 12px var(--sans);
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.rsvp-message {
+  position: relative;
+  margin-top: 20px;
+  padding: 16px;
+  color: var(--gold-dark);
+  font: 400 15px var(--serif);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.rsvp-message:empty {
+  display: none;
+}
+
+.rsvp-whatsapp {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 13px 24px;
+  background: var(--gold-dark);
+  color: white;
+  text-decoration: none;
+  font: 400 12px var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.rsvp-whatsapp:hover {
+  opacity: .85;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width:600px) {
+  .rsvp-card {
+    padding: 28px 20px;
+  }
+}
+
+/* EXISTING SHARE AND FOOTER */
+.share {
+  text-align: center;
+  background: var(--white);
+  padding-bottom: 90px;
+}
+
+footer {
+  text-align: center;
+  padding: 50px 20px 40px;
+  background: #e7dccb;
+  color: #77664e;
+}
+
+footer .names {
+  font-family: var(--script);
+  font-size: 50px;
+  color: var(--gold-dark);
+  line-height: 1.1;
+}
+
+footer p {
+  margin: 10px 0 0;
+  font-style: italic;
+}
+
 
     /* lightbox */
     .lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(25,20,15,.94);align-items:center;justify-content:center;padding:25px;touch-action:pan-y}
