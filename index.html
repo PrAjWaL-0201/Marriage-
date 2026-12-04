@@ -351,6 +351,38 @@
   }
 }
 
+.rsvp-whatsapp {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 16px 30px;
+  background: linear-gradient(135deg, #a88752, #80653d);
+  color: #fff !important;
+  text-decoration: none;
+  font: 600 13px var(--sans);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid #c5a675;
+  border-radius: 30px;
+  box-shadow: 0 6px 18px rgba(128,101,61,.3);
+  cursor: pointer;
+  animation: rsvpPulse 2s infinite;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.rsvp-whatsapp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(128,101,61,.4);
+}
+
+@keyframes rsvpPulse {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(128,101,61,.3);
+  }
+  50% {
+    box-shadow: 0 6px 25px rgba(168,135,82,.65);
+  }
+}
+
 /* EXISTING SHARE AND FOOTER */
 .share {
   text-align: center;
@@ -946,7 +978,7 @@ rsvpForm.addEventListener("submit", function (event) {
   whatsappButton.target = "_blank";
   whatsappButton.rel = "noopener noreferrer";
   whatsappButton.textContent = "Send RSVP on WhatsApp";
-  whatsappButton.className = "rsvp-submit";
+  whatsappButton.className = "rsvp-whatsapp";
   whatsappButton.style.display = "block";
   whatsappButton.style.marginTop = "15px";
   whatsappButton.style.textDecoration = "none";
