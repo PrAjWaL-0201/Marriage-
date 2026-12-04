@@ -891,23 +891,71 @@ footer p {
     });
 
     /* ============ RSVP (WhatsApp) ============ */
-    $("rsvpForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = $("guestName").value.trim();
-      const attendance = $("attendance").value;
-      const guests = $("guestCount").value;
-      const message = $("guestMessage").value.trim();
-      const text = `Wedding RSVP - Prajwal & Bhagyshri
-Name: ${name}
-Response: ${attendance}
-Number of guests: ${guests}
-Message: ${message || "None"}`;
-      const phone = RSVP_PHONE.replace(/\D/g, "");
-      const url = (RSVP_PHONE.toUpperCase().includes("X") || phone.length < 10)
-        ? "https://wa.me/?text=" + encodeURIComponent(text)
-        : "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
-      window.open(url, "_blank", "noopener");
-    });
+   
+const rsvpForm = document.getElementById("rsvpForm");
+const guestCountWrapper = document.getElementById("guestCountWrapper");
+const attendanceOptions = document.querySelectorAll(
+  'input[name="attendance"]'
+);
+
+const rsvpMessage = document.getElementById("rsvpMessage");
+
+// Show guest count only when attending
+attendanceOptions.forEach(option => {
+  option.addEventListener("change", function () {
+    guestCountWrapper.hidden = this.value !== "Yes, I'll be there!";
+  });
+});
+
+rsvpForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = document.getElementById("guestName").value.trim();
+  const attendance = document.querySelector(
+    'input[name="attendance"]:checked'
+  )?.value;
+
+  const guestCount = document.getElementById("guestCount").value;
+
+  if (!name || !attendance) {
+    alert("Please enter your name and select your response.");
+    return;
+  }
+
+  const message =
+    attendance === "Yes, I'll be there!"
+      ? `Wonderful! ❤️ We're excited to celebrate with you, ${name}!`
+      : `We'll miss having you with us, ${name}, but your love and blessings mean just as much. Thank you for being part of our happiness! 💛`;
+
+  const whatsappMessage =
+    `Wedding RSVP\n\nName: ${name}\nResponse: ${attendance}` +
+    (attendance === "Yes, I'll be there!"
+      ? `\nNumber of guests: ${guestCount}`
+      : "");
+
+  // Replace with your actual WhatsApp number
+  const RSVP_PHONE = "91XXXXXXXXXX";
+
+  rsvpMessage.textContent = message;
+
+  const whatsappURL =
+    `https://wa.me/${RSVP_PHONE}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  const whatsappButton = document.createElement("a");
+  whatsappButton.href = whatsappURL;
+  whatsappButton.target = "_blank";
+  whatsappButton.rel = "noopener noreferrer";
+  whatsappButton.textContent = "Send RSVP on WhatsApp";
+  whatsappButton.className = "rsvp-submit";
+  whatsappButton.style.display = "block";
+  whatsappButton.style.marginTop = "15px";
+  whatsappButton.style.textDecoration = "none";
+  whatsappButton.style.boxSizing = "border-box";
+
+  rsvpMessage.appendChild(document.createElement("br"));
+  rsvpMessage.appendChild(whatsappButton);
+});
+
 
     /* ============ SHARE ============ */
     $("shareBtn").addEventListener("click", () => {
