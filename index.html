@@ -93,11 +93,14 @@
   </style>
 </head>
 <body>
-  <!-- EDIT THESE SETTINGS: RSVP_PHONE, MAP_QUERY, and photo filenames in the gallery below. -->
+
   <header class="topbar">
     <a class="brand" href="#home">P & B</a>
     <nav class="nav">
-      <a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a>
+      <a href="#invitation">Our story</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#venue">Venue</a>
+      <a href="#rsvp">RSVP</a>
     </nav>
     <button class="music-btn" id="musicToggle" type="button">♫ Play music</button>
   </header>
@@ -154,15 +157,39 @@
       <div class="section-head fade">
         <div class="eyebrow">Little moments, lovely memories</div>
         <h2>Our photo gallery</h2>
-        <p>A few favourite photographs to share our happiness with you. Replace these sample image paths with your own photographs.</p>
+        <p>A few favourite photographs to share our happiness with you.</p>
       </div>
+
       <div class="gallery-grid fade">
-        <div class="photo" data-full="images/photo1.jpg"><img src="images/photo1.jpg" alt="Prajwal and Bhagyshri photo 1" onerror="this.style.display='none'"><div class="placeholder">ADD YOUR PHOTO 1</div></div>
-        <div class="photo" data-full="images/photo2.jpg"><img src="images/photo2.jpg" alt="Prajwal and Bhagyshri photo 2" onerror="this.style.display='none'"><div class="placeholder">ADD YOUR PHOTO 2</div></div>
-        <div class="photo" data-full="images/photo3.jpg"><img src="images/photo3.jpg" alt="Prajwal and Bhagyshri photo 3" onerror="this.style.display='none'"><div class="placeholder">ADD YOUR PHOTO 3</div></div>
-        <div class="photo" data-full="images/photo4.jpg"><img src="images/photo4.jpg" alt="Prajwal and Bhagyshri photo 4" onerror="this.style.display='none'"><div class="placeholder">ADD YOUR PHOTO 4</div></div>
-        <div class="photo" data-full="images/photo5.jpg"><img src="images/photo5.jpg" alt="Prajwal and Bhagyshri photo 5" onerror="this.style.display='none'"><div class="placeholder">ADD YOUR PHOTO 5</div></div>
-        <div class="photo" data-full="images/photo6.jpg"><img src="images/photo6.jpg" alt="Prajwal and Bhagyshri photo 6" onerror="this.style.display='none'"><div class="placeholder">ADD YOUR PHOTO 6</div></div>
+        <div class="photo" data-full="Screenshot%202026-12-04%20170245.png">
+          <img src="Screenshot%202026-12-04%20170245.png" alt="Prajwal and Bhagyshri photo 1" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <div class="placeholder">PHOTO 1</div>
+        </div>
+
+        <div class="photo" data-full="Screenshot%202026-12-04%20170343.png">
+          <img src="Screenshot%202026-12-04%20170343.png" alt="Prajwal and Bhagyshri photo 2" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <div class="placeholder">PHOTO 2</div>
+        </div>
+
+        <div class="photo" data-full="Screenshot%202026-12-04%20170403.png">
+          <img src="Screenshot%202026-12-04%20170403.png" alt="Prajwal and Bhagyshri photo 3" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <div class="placeholder">PHOTO 3</div>
+        </div>
+
+        <div class="photo" data-full="Screenshot%202026-12-04%20170416.png">
+          <img src="Screenshot%202026-12-04%20170416.png" alt="Prajwal and Bhagyshri photo 4" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <div class="placeholder">PHOTO 4</div>
+        </div>
+
+        <div class="photo" data-full="Screenshot%202026-12-04%20170427.png">
+          <img src="Screenshot%202026-12-04%20170427.png" alt="Prajwal and Bhagyshri photo 5" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <div class="placeholder">PHOTO 5</div>
+        </div>
+
+        <div class="photo" data-full="Screenshot%202026-12-04%20170436.png">
+          <img src="Screenshot%202026-12-04%20170436.png" alt="Prajwal and Bhagyshri photo 6" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <div class="placeholder">PHOTO 6</div>
+        </div>
       </div>
     </section>
 
@@ -195,6 +222,7 @@
           <label>Your name
             <input id="guestName" type="text" placeholder="Enter your full name" required>
           </label>
+
           <label>Will you attend?
             <select id="attendance" required>
               <option value="">Please select</option>
@@ -202,14 +230,17 @@
               <option value="Sorry, I cannot attend">Sorry, I cannot attend</option>
             </select>
           </label>
+
           <label>Number of guests (including you)
             <select id="guestCount">
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
             </select>
           </label>
+
           <label>Message (optional)
             <textarea id="guestMessage" placeholder="Write a little message..."></textarea>
           </label>
+
           <button class="btn" type="submit">Send RSVP on WhatsApp</button>
         </form>
         <p class="rsvp-note">Your RSVP will open WhatsApp with your response ready to send. You must press Send in WhatsApp to deliver it. No guest information is stored by this website.</p>
@@ -238,86 +269,139 @@
   </div>
 
   <script>
-    // IMPORTANT: Add your WhatsApp number below in international format, digits only.
-    // Example for India: 919876543210 (replace with your own number).
+    // Add your WhatsApp number below in international format, digits only.
+    // Example for India: 919876543210
     const RSVP_PHONE = "91XXXXXXXXXX";
+
     const VENUE_QUERY = "Madhura Lawns and Mangal Karyalaya, Harsul, Chhatrapati Sambhajinagar, Maharashtra 431008";
 
-    // Countdown: local time in India (IST). Change the time if your ceremony time is known.
+    // Countdown: Indian Standard Time (IST).
     const weddingDate = new Date("2027-01-04T00:00:00+05:30").getTime();
+
     function updateCountdown() {
       const distance = weddingDate - Date.now();
+
       if (distance <= 0) {
-        ["days","hours","minutes","seconds"].forEach(id => document.getElementById(id).textContent = "0");
-        document.getElementById("countdownMessage").textContent = "The celebration day is here. Let the memories begin!";
+        ["days","hours","minutes","seconds"].forEach(id => {
+          document.getElementById(id).textContent = "0";
+        });
+
+        document.getElementById("countdownMessage").textContent =
+          "The celebration day is here. Let the memories begin!";
         return;
       }
-      document.getElementById("days").textContent = Math.floor(distance / 86400000);
-      document.getElementById("hours").textContent = Math.floor((distance % 86400000) / 3600000);
-      document.getElementById("minutes").textContent = Math.floor((distance % 3600000) / 60000);
-      document.getElementById("seconds").textContent = Math.floor((distance % 60000) / 1000);
+
+      document.getElementById("days").textContent =
+        Math.floor(distance / 86400000);
+
+      document.getElementById("hours").textContent =
+        Math.floor((distance % 86400000) / 3600000);
+
+      document.getElementById("minutes").textContent =
+        Math.floor((distance % 3600000) / 60000);
+
+      document.getElementById("seconds").textContent =
+        Math.floor((distance % 60000) / 1000);
     }
+
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Venue map and directions use the same searchable venue address.
+    // Google Maps venue and directions.
     const encodedVenue = encodeURIComponent(VENUE_QUERY);
-    document.getElementById("directionsLink").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodedVenue;
-    document.getElementById("mapFrame").src = "https://www.google.com/maps?q=" + encodedVenue + "&output=embed";
 
-    // WhatsApp RSVP: opens a prefilled message; it does not silently submit or store data.
+    document.getElementById("directionsLink").href =
+      "https://www.google.com/maps/dir/?api=1&destination=" + encodedVenue;
+
+    document.getElementById("mapFrame").src =
+      "https://www.google.com/maps?q=" + encodedVenue + "&output=embed";
+
+    // WhatsApp RSVP.
     document.getElementById("rsvpForm").addEventListener("submit", function(event) {
       event.preventDefault();
+
       const name = document.getElementById("guestName").value.trim();
       const attendance = document.getElementById("attendance").value;
       const guests = document.getElementById("guestCount").value;
       const message = document.getElementById("guestMessage").value.trim();
-      const text = `Wedding RSVP - Prajwal & Bhagyshri\nName: ${name}\nResponse: ${attendance}\nNumber of guests: ${guests}\nMessage: ${message || "None"}`;
+
+      const text = `Wedding RSVP - Prajwal & Bhagyshri
+Name: ${name}
+Response: ${attendance}
+Number of guests: ${guests}
+Message: ${message || "None"}`;
+
       const phone = RSVP_PHONE.replace(/\D/g, "");
+
       const url = phone.includes("X") || phone.length < 10
         ? "https://wa.me/?text=" + encodeURIComponent(text)
         : "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+
       window.open(url, "_blank", "noopener");
     });
 
-    document.getElementById("shareBtn").addEventListener("click", async () => {
-      const message = "You're invited! Join us to celebrate the wedding of Prajwal & Bhagyshri on 4 January 2027. Invitation: " + window.location.href;
+    // Share invitation on WhatsApp.
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      const message =
+        "You're invited! Join us to celebrate the wedding of Prajwal & Bhagyshri on 4 January 2027. Invitation: " +
+        window.location.href;
+
       const url = "https://wa.me/?text=" + encodeURIComponent(message);
       window.open(url, "_blank", "noopener");
     });
 
-    // Background music starts only after the visitor presses the music button.
+    // Background music: plays only when the visitor clicks the button.
     const music = document.getElementById("bgMusic");
     const musicToggle = document.getElementById("musicToggle");
+
     musicToggle.addEventListener("click", async () => {
       if (music.paused) {
-        try { await music.play(); musicToggle.textContent = "Ⅱ Pause music"; }
-        catch (e) { musicToggle.textContent = "Music unavailable"; }
+        try {
+          await music.play();
+          musicToggle.textContent = "Ⅱ Pause music";
+        } catch (e) {
+          musicToggle.textContent = "Add background.mp3";
+        }
       } else {
-        music.pause(); musicToggle.textContent = "♫ Play music";
+        music.pause();
+        musicToggle.textContent = "♫ Play music";
       }
     });
 
     // Gallery lightbox.
     const lightbox = document.getElementById("lightbox");
     const lightboxImage = document.getElementById("lightboxImage");
+
     document.querySelectorAll(".photo").forEach(photo => {
       photo.addEventListener("click", () => {
         const img = photo.querySelector("img");
+
         if (!img || img.style.display === "none" || !img.complete || img.naturalWidth === 0) {
-          alert("Add your photograph to the images folder first.");
+          alert("This photograph could not be loaded. Check that the image file is in the same folder as index.html.");
           return;
         }
-        lightboxImage.src = photo.dataset.full;
+
+        lightboxImage.src = img.currentSrc || img.src;
         lightbox.style.display = "flex";
       });
     });
-    function closeLightbox(){ lightbox.style.display = "none"; lightboxImage.src = ""; }
-    document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
 
-    // Gentle reveal animations as sections enter the viewport.
+    function closeLightbox() {
+      lightbox.style.display = "none";
+      lightboxImage.src = "";
+    }
+
+    document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeLightbox();
+    });
+
+    // Reveal animations.
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -326,6 +410,7 @@
         }
       });
     }, { threshold: 0.12 });
+
     document.querySelectorAll(".fade").forEach(el => observer.observe(el));
   </script>
 </body>
